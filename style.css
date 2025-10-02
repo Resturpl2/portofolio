@@ -1,0 +1,114 @@
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(-45deg, #0f2027, #203a43, #2c5364, #0f2027);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  color: #fff;
+  line-height: 1.6;
+}
+
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ==== HEADER ==== */
+header {
+  position: relative;
+  text-align: center;
+  padding: 100px 20px 60px;
+  background: linear-gradient(180deg, #1a0033, #050014);
+  border-bottom: 3px solid rgba(255, 215, 0, 0.6);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.8);
+}
+
+header h1 {
+  font-size: 2.5rem;
+}
+header h1 span {
+  color: #ffdd57;
+}
+header p {
+  margin: 10px 0 20px;
+  font-size: 1.2rem;
+  color: #ddd;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+/* ==== NAVIGATION ==== */
+header nav {
+  margin-top: 25px;
+  display: inline-block;
+  padding: 12px 25px;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+  position: sticky;
+  top: 10px;
+  z-index: 1000;
+}
+header nav a {
+  color: #ffdd57;
+  margin: 0 12px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s, transform 0.3s;
+}
+header nav a:hover {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+/* ==== CARD SECTIONS ==== */
+section {
+  padding: 60px 20px;
+  display: flex;
+  justify-content: center;
+}
+.card {
+  max-width: 800px;
+  width: 100%;
+  background: rgba(28, 28, 60, 0.9);
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255, 221, 87, 0.2);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 30px rgba(255, 221, 87, 0.4);
+}
+.card h2 {
+  margin-bottom: 15px;
+  color: #ffdd57;
+}
+.card ul li {
+  margin: 8px 0;
+}
+
+/* ==== LINKS ==== */
+a {
+  color: #ffdd57;
+  text-decoration: none;
+}
+a:hover {
+  color: #fff;
+}
+
+/* ==== FOOTER ==== */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #1e1e4d;
+  font-size: 0.9rem;
+  margin-top: 40px;
+}
+

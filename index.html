@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portofolio Saya</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <h1>Halo, Saya <span>Ananda Restu Kurnia Sandi</span></h1>
+    <p id="typing">Web Developer | Designer | Learner</p>
+    <nav>
+      <a href="#tentang">Tentang</a>
+      <a href="#skill">Skill</a>
+      <a href="#project">Project</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#funfact">Fun Fact</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <section id="tentang">
+    <div class="card">
+      <h2>✨ Tentang Saya</h2>
+      <p>Halo! Saya <b>Ananda Restu Kurnia Sandi</b> 🚀 Seorang web developer pemula yang suka bereksperimen dengan desain dan coding. Tujuan saya adalah membuat website yang tidak hanya berfungsi, tapi juga enak dilihat dan mudah digunakan.</p>
+    </div>
+  </section>
+
+  <section id="skill">
+    <div class="card">
+      <h2>🛠️ Skill</h2>
+      <ul>
+        <li>HTML, CSS, JavaScript</li>
+        <li>PHP & MySQL</li>
+        <li>Desain Grafis</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="card">
+      <h2>📂 Project</h2>
+      <ul>
+        <li>Form Biodata Siswa</li>
+        <li>Kalkulator Online</li>
+        <li>Aplikasi Kasir Sederhana</li>
+        <li>Game Sederhana</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="testimoni">
+    <div class="card">
+      <h2>🌟 Testimoni</h2>
+      <blockquote>
+        "Restu anaknya rajin banget, kalau ada error dia pasti cari solusi." 
+        <br>– Guru RPL
+      </blockquote>
+      <blockquote>
+        "Website yang dibuat Restu rapi, gampang dipakai, dan tampilannya bagus." 
+        <br>– Teman Satu Tim
+      </blockquote>
+    </div>
+  </section>
+
+  <section id="funfact">
+    <div class="card">
+      <h2>🎉 Fun Fact</h2>
+      <p>Selain coding, saya suka main game <b>Free Fire</b> dan <b>Roblox</b> 🎮.</p>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <div class="card">
+      <h2>📩 Kontak</h2>
+      <p>Email: <a href="mailto:anandarestu@example.com">anandarestu@example.com</a></p>
+      <p>Instagram: <a href="https://www.instagram.com/_rezxx1/" target="_blank">@_Rezxx1</a></p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Resturpl2</p>
+  </footer>
+
+  <script>
+    const texts = ["Web Developer", "Designer", "Learner"];
+    let count = 0;
+    let index = 0;
+    let currentText = "";
+    let letter = "";
+
+    (function type() {
+      if (count === texts.length) count = 0;
+      currentText = texts[count];
+      letter = currentText.slice(0, ++index);
+
+      document.getElementById("typing").textContent = letter;
+
+      if (letter.length === currentText.length) {
+        count++;
+        index = 0;
+        setTimeout(type, 1000);
+      } else {
+        setTimeout(type, 120);
+      }
+    })();
+  </script>
+
+</body>
+</html>
