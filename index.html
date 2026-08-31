@@ -3,35 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portfluent | Portofolio</title>
+  <title>Portofolio | Ananda Restu Kurnia Sandi</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+  
   <style>
-    :root {
-      --bg-primary: #0a0a0f;
-      --bg-secondary: #111118;
-      --bg-card: #1a1a24;
-      --text-primary: #e2e2e8;
-      --text-secondary: #a0a0b0;
-      --text-muted: #707080;
-      --accent: #6c5ce7;
-      --accent-light: #7d6fff;
-      --border: #2a2a35;
-      --hover-bg: #22222f;
-      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
-      --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
-      --border-radius: 12px;
-    }
-
+    /* ===== RESET & VARIABEL ===== */
     * {
       margin: 0;
       padding: 0;
       box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #f5f3f0;
+      --bg-secondary: #e8e4df;
+      --bg-card: #ffffff;
+      --text-primary: #2c2a28;
+      --text-secondary: #5a5652;
+      --text-muted: #8a8682;
+      --accent: #7a8c8c;
+      --accent-light: #a3b5b5;
+      --accent-dark: #5a6c6c;
+      --border-color: #d6d2cd;
+      --shadow: 0 8px 30px rgba(44, 42, 40, 0.08);
+      --shadow-hover: 0 12px 40px rgba(44, 42, 40, 0.14);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --transition: 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     }
 
     html {
@@ -39,1133 +42,953 @@
     }
 
     body {
+      font-family: var(--font);
       background-color: var(--bg-primary);
       color: var(--text-primary);
       line-height: 1.7;
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 400;
       -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
     }
 
-    h1, h2, h3, h4, h5, h6, .logo, .hero-title {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 600;
-      letter-spacing: -0.02em;
+    a {
+      text-decoration: none;
+      color: inherit;
     }
 
-    .hero-badge, .btn, .nav-links a {
-      font-family: 'Space Grotesk', sans-serif;
-      font-weight: 500;
-    }
-
-    .typing-text, code {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .card p, .card li {
-      font-family: 'Inter', sans-serif;
-      font-weight: 400;
+    img {
+      max-width: 100%;
+      display: block;
     }
 
     .container {
-      max-width: 1000px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Header Styles */
-    .hero {
-      min-height: 90vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-primary);
-      position: relative;
-      padding: 40px 20px;
-      overflow: hidden;
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-secondary);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--accent-light);
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
     }
 
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: 
-        radial-gradient(circle at 20% 30%, rgba(108, 92, 231, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 70%, rgba(108, 92, 231, 0.05) 0%, transparent 50%);
-      z-index: 1;
+    /* ===== TYPOGRAPHY ===== */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: var(--text-primary);
     }
 
-    .hero-content {
-      text-align: center;
-      max-width: 720px;
-      position: relative;
-      z-index: 2;
-    }
-
-    .hero-badge {
-      display: inline-block;
-      background: rgba(108, 92, 231, 0.15);
-      color: var(--accent);
-      padding: 12px 28px;
-      border-radius: 24px;
-      font-size: 0.95rem;
-      margin-bottom: 32px;
-      border: 1px solid rgba(108, 92, 231, 0.3);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      font-weight: 500;
-      backdrop-filter: blur(10px);
-    }
-
-    .hero-title {
-      font-size: 3.5rem;
-      margin-bottom: 20px;
-      line-height: 1.1;
-      font-weight: 700;
-      letter-spacing: -0.03em;
-    }
-
-    .hero-title .name {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero-subtitle {
-      font-size: 1.4rem;
-      margin-bottom: 40px;
+    .section-subtitle {
+      font-size: 1rem;
       color: var(--text-secondary);
-      min-height: 60px;
+      margin-bottom: 40px;
       font-weight: 400;
     }
 
-    .typing-text {
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-header .section-title {
+      position: relative;
       display: inline-block;
-      position: relative;
-      color: var(--text-primary);
-      font-weight: 500;
     }
 
-    .typing-text::after {
-      content: '|';
-      position: absolute;
-      right: -8px;
-      color: var(--accent);
-      animation: blink 1s infinite;
-      filter: drop-shadow(0 0 8px var(--accent));
-    }
-
-    .hero-buttons {
-      display: flex;
-      gap: 16px;
-      justify-content: center;
-      margin-bottom: 30px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      padding: 16px 36px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: 500;
-      transition: var(--transition);
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      border: none;
-      cursor: pointer;
-      font-size: 1rem;
-      position: relative;
-      overflow: hidden;
-      letter-spacing: 0.02em;
-    }
-
-    .btn::before {
+    .section-header .section-title::after {
       content: '';
       position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-      transition: 0.5s;
-    }
-
-    .btn:hover::before {
-      left: 100%;
-    }
-
-    .btn-primary {
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
       background: var(--accent);
-      color: white;
-      box-shadow: var(--shadow-md);
+      border-radius: 4px;
     }
 
-    .btn-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lg);
-      background: var(--accent-light);
-    }
-
-    .btn-outline {
-      background: transparent;
-      color: var(--text-primary);
-      border: 1.5px solid var(--border);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .btn-outline:hover {
-      background: var(--hover-bg);
-      border-color: var(--accent);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lg);
-    }
-
-    /* Navigation */
-    nav {
+    /* ===== NAVBAR ===== */
+    .navbar {
       position: fixed;
       top: 0;
-      width: 100%;
-      background: rgba(10, 10, 15, 0.95);
-      backdrop-filter: blur(20px);
+      left: 0;
+      right: 0;
+      background: rgba(245, 243, 240, 0.85);
+      backdrop-filter: blur(16px) saturate(180%);
+      -webkit-backdrop-filter: blur(16px) saturate(180%);
+      border-bottom: 1px solid rgba(214, 210, 205, 0.3);
       z-index: 1000;
-      padding: 20px 0;
-      border-bottom: 1px solid rgba(42, 42, 53, 0.5);
-      animation: slideDown 0.5s ease;
-      box-shadow: var(--shadow-sm);
+      padding: 14px 0;
+      transition: var(--transition);
     }
 
-    .nav-container {
+    .navbar .container {
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .logo {
-      font-size: 1.8rem;
+      font-size: 1.3rem;
       font-weight: 700;
+      letter-spacing: -0.03em;
       color: var(--text-primary);
-      text-decoration: none;
-      position: relative;
-      letter-spacing: -0.01em;
     }
 
     .logo span {
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+      color: var(--accent);
     }
 
-    .logo::after {
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
       content: '';
       position: absolute;
       bottom: -4px;
       left: 0;
       width: 0;
       height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      background: var(--accent);
       transition: var(--transition);
     }
 
-    .logo:hover::after {
-      width: 100%;
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 32px;
-    }
-
-    .nav-links a {
-      color: var(--text-secondary);
-      text-decoration: none;
-      font-weight: 500;
-      transition: var(--transition);
-      position: relative;
-      padding: 6px 0;
-      letter-spacing: 0.01em;
-      font-size: 0.95rem;
-    }
-
-    .nav-links a::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-light));
-      transition: var(--transition);
-    }
-
-    .nav-links a:hover::after,
-    .nav-links a.active::after {
-      width: 100%;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
+    .nav-links a:hover {
       color: var(--text-primary);
     }
 
-    .mobile-menu-btn {
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
       display: none;
+      font-size: 1.4rem;
       background: none;
       border: none;
       color: var(--text-primary);
-      font-size: 1.4rem;
       cursor: pointer;
-      transition: var(--transition);
-      padding: 4px;
     }
 
-    .mobile-menu-btn:hover {
-      color: var(--accent);
-    }
-
-    /* Sections */
-    section {
-      padding: 100px 0;
-      position: relative;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 60px;
-      font-size: 2.4rem;
-      position: relative;
-      letter-spacing: -0.02em;
-    }
-
-    .section-title::after {
-      content: '';
-      position: absolute;
-      bottom: -12px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 80px;
-      height: 3px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-light));
-      border-radius: 2px;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--bg-card);
-      border-radius: var(--border-radius);
-      padding: 40px;
-      margin-bottom: 40px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border);
-      transition: var(--transition);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 4px;
-      height: 100%;
-      background: linear-gradient(to bottom, var(--accent), var(--accent-light));
-      opacity: 0;
-      transition: var(--transition);
-    }
-
-    .card:hover::before {
-      opacity: 1;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      box-shadow: var(--shadow-lg);
-      border-color: rgba(108, 92, 231, 0.3);
-    }
-
-    .card h2 {
-      margin-bottom: 24px;
-      color: var(--text-primary);
-      font-size: 1.8rem;
-      font-weight: 600;
-    }
-
-    .card h3 {
-      color: var(--text-primary);
-      margin-bottom: 12px;
-      font-size: 1.4rem;
-      font-weight: 600;
-    }
-
-    .card p, .card li {
-      color: var(--text-secondary);
-      line-height: 1.7;
-      font-size: 1.05rem;
-    }
-
-    /* About Section */
-    #tentang .card {
+    /* ===== HERO ===== */
+    .hero {
+      padding: 140px 0 80px;
+      min-height: 100vh;
       display: flex;
       align-items: center;
-      gap: 40px;
     }
 
-    .profile-img {
-      width: 180px;
-      height: 180px;
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+
+    .hero-content h1 .highlight {
+      color: var(--accent);
+      position: relative;
+    }
+
+    .hero-content .tagline {
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-weight: 400;
+    }
+
+    .hero-content .bio {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 32px;
+      line-height: 1.8;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 28px;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(122, 140, 140, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .hero-image {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-avatar {
+      width: 320px;
+      height: 320px;
       border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      background: linear-gradient(145deg, var(--bg-secondary), var(--bg-primary));
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 3.5rem;
-      color: white;
-      flex-shrink: 0;
-      box-shadow: var(--shadow-lg);
+      font-size: 8rem;
+      color: var(--accent-light);
+      box-shadow: var(--shadow);
+      border: 4px solid rgba(255, 255, 255, 0.6);
       position: relative;
-      overflow: hidden;
     }
 
-    .profile-img::before {
-      content: '';
+    .hero-avatar .status-dot {
       position: absolute;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
-      animation: shine 3s ease-in-out infinite;
+      bottom: 24px;
+      right: 24px;
+      width: 18px;
+      height: 18px;
+      background: #6b9e7a;
+      border-radius: 50%;
+      border: 3px solid #fff;
+      box-shadow: 0 0 0 3px rgba(107, 158, 122, 0.3);
     }
 
-    /* Skills Section */
-    #skill .card {
-      text-align: center;
+    .hero-social {
+      display: flex;
+      gap: 18px;
+      margin-top: 28px;
     }
 
+    .hero-social a {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+    }
+
+    .hero-social a:hover {
+      transform: translateY(-4px);
+      color: var(--accent);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* ===== SECTION UMUM ===== */
+    section {
+      padding: 80px 0;
+    }
+
+    section:nth-child(even) {
+      background: var(--bg-secondary);
+    }
+
+    /* ===== SKILLS ===== */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 24px;
-      margin-top: 32px;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 20px;
     }
 
     .skill-item {
-      background: rgba(108, 92, 231, 0.08);
-      padding: 24px;
-      border-radius: 10px;
+      background: var(--bg-card);
+      padding: 24px 16px;
+      border-radius: var(--radius-sm);
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
       transition: var(--transition);
-      border: 1px solid rgba(108, 92, 231, 0.15);
-      text-align: left;
     }
 
     .skill-item:hover {
-      transform: translateY(-4px);
-      background: rgba(108, 92, 231, 0.12);
-      border-color: rgba(108, 92, 231, 0.3);
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-light);
     }
 
-    .skill-icon {
-      font-size: 2.5rem;
-      margin-bottom: 16px;
+    .skill-item i {
+      font-size: 2.2rem;
       color: var(--accent);
+      margin-bottom: 10px;
     }
 
-    /* Projects Section */
-    #project .card {
-      text-align: center;
+    .skill-item span {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-secondary);
     }
 
+    /* ===== PROJECTS ===== */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 28px;
-      margin-top: 32px;
     }
 
     .project-card {
-      background: rgba(26, 26, 36, 0.8);
-      border-radius: 10px;
-      padding: 28px;
+      background: var(--bg-card);
+      padding: 32px 24px 28px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
       transition: var(--transition);
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border);
-      text-align: left;
-    }
-
-    .project-card:hover {
-      transform: translateY(-6px);
-      box-shadow: var(--shadow-lg);
-      border-color: rgba(108, 92, 231, 0.3);
-    }
-
-    .project-icon {
-      font-size: 2.5rem;
-      color: var(--accent);
-      margin-bottom: 20px;
-    }
-
-    /* Testimonials Section */
-    #testimoni .card {
       text-align: center;
     }
 
+    .project-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-light);
+    }
+
+    .project-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(122, 140, 140, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 1.6rem;
+      color: var(--accent);
+    }
+
+    .project-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .project-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+
+    .project-tags span {
+      font-size: 0.7rem;
+      padding: 4px 14px;
+      border-radius: 50px;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ===== TESTIMONIALS ===== */
     .testimonials-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 28px;
-      margin-top: 32px;
     }
 
     .testimonial-card {
-      background: rgba(26, 26, 36, 0.8);
-      border-radius: 10px;
-      padding: 28px;
-      box-shadow: var(--shadow-md);
-      border-left: 4px solid var(--accent);
+      background: var(--bg-card);
+      padding: 32px 24px 24px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
       transition: var(--transition);
-      text-align: left;
-      position: relative;
     }
 
     .testimonial-card:hover {
       transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-hover);
     }
 
     .testimonial-text {
-      font-style: normal;
-      margin-bottom: 20px;
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      font-style: italic;
+      line-height: 1.7;
+      margin-bottom: 16px;
       position: relative;
-    }
-
-    .testimonial-text::before {
-      content: '"';
-      position: absolute;
-      left: -8px;
-      top: -16px;
-      font-size: 3rem;
-      color: var(--accent);
-      opacity: 0.3;
-      font-family: 'Space Grotesk', sans-serif;
+      padding-left: 20px;
+      border-left: 3px solid var(--accent-light);
     }
 
     .testimonial-author {
+      font-weight: 600;
+      font-size: 0.9rem;
       color: var(--text-primary);
-      font-weight: 500;
-      font-size: 0.95rem;
     }
 
-    /* Fun Fact Section */
-    #funfact .card {
-      text-align: center;
+    .testimonial-author small {
+      font-weight: 400;
+      color: var(--text-muted);
+      font-size: 0.8rem;
     }
 
-    .funfact-content {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 32px;
-    }
-
-    .game-icons {
-      display: flex;
-      gap: 36px;
-      margin: 20px 0;
-    }
-
-    .game-icon {
-      width: 80px;
-      height: 80px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      color: white;
-      transition: var(--transition);
-      box-shadow: var(--shadow-md);
-    }
-
-    .game-icon:hover {
-      transform: scale(1.1) rotate(5deg);
-    }
-
-    /* Contact Section */
-    #kontak .card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 40px;
-      text-align: center;
-    }
-
-    .contact-minimal {
-      display: flex;
-      gap: 40px;
-      margin-top: 20px;
-      flex-wrap: wrap;
-      justify-content: center;
+    /* ===== CONTACT ===== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
     }
 
     .contact-item {
+      background: var(--bg-card);
+      padding: 28px 24px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 16px;
+      gap: 18px;
       transition: var(--transition);
+    }
+
+    .contact-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--accent-light);
     }
 
     .contact-icon {
-      width: 80px;
-      height: 80px;
+      width: 52px;
+      height: 52px;
       border-radius: 50%;
+      background: rgba(122, 140, 140, 0.1);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2rem;
-      color: white;
+      font-size: 1.4rem;
+      color: var(--accent);
+      flex-shrink: 0;
       transition: var(--transition);
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .contact-icon::before {
-      content: '';
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-      animation: shine 2s ease-in-out infinite;
-    }
-
-    .contact-icon.instagram {
-      background: linear-gradient(45deg, #405DE6, #5851DB, #833AB4, #C13584, #E1306C, #FD1D1D);
-    }
-
-    .contact-icon.whatsapp {
-      background: linear-gradient(45deg, #25D366, #128C7E);
     }
 
     .contact-item:hover .contact-icon {
-      transform: translateY(-4px);
-      box-shadow: var(--shadow-lg);
-    }
-
-    .contact-text {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
+      background: var(--accent);
+      color: #fff;
     }
 
     .contact-text strong {
-      font-size: 1.1rem;
-      color: var(--text-primary);
+      display: block;
+      font-size: 0.9rem;
       font-weight: 600;
     }
 
     .contact-text span {
-      color: var(--text-secondary);
-      font-size: 0.95rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
-    /* Footer */
+    /* ===== FOOTER ===== */
     footer {
-      background: rgba(10, 10, 15, 0.95);
+      background: var(--bg-secondary);
+      padding: 40px 0 28px;
+      border-top: 1px solid var(--border-color);
       text-align: center;
-      padding: 50px 0;
-      margin-top: 80px;
-      border-top: 1px solid var(--border);
     }
 
     footer p {
-      font-size: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    footer .footer-social a {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: var(--text-secondary);
-      letter-spacing: 0.02em;
+      font-size: 1rem;
+      transition: var(--transition);
+      border: 1px solid var(--border-color);
     }
 
-    /* Animations */
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0; }
+    footer .footer-social a:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+      transform: translateY(-3px);
     }
 
-    @keyframes shine {
-      0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
-      100% { transform: translateX(200%) translateY(200%) rotate(45deg); }
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes slideDown {
-      from {
-        transform: translateY(-100%);
-      }
-      to {
-        transform: translateY(0);
-      }
-    }
-
-    .animate {
-      animation: fadeInUp 0.8s ease forwards;
+    /* ===== BACK TO TOP ===== */
+    .back-to-top {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: var(--shadow-hover);
+      transition: var(--transition);
       opacity: 0;
+      visibility: hidden;
+      transform: translateY(20px);
+      z-index: 999;
     }
 
-    /* Responsive */
+    .back-to-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .back-to-top:hover {
+      background: var(--accent-dark);
+      transform: translateY(-4px);
+    }
+
+    /* ===== RESPONSIVE ===== */
     @media (max-width: 992px) {
-      .hero-title {
-        font-size: 3rem;
-      }
-      
-      .section-title {
-        font-size: 2.2rem;
-      }
-      
-      #tentang .card {
-        flex-direction: column;
+      .hero .container {
+        grid-template-columns: 1fr;
         text-align: center;
       }
 
-      .profile-img {
-        width: 160px;
-        height: 160px;
-        font-size: 3rem;
+      .hero-content .bio {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .hero-social {
+        justify-content: center;
+      }
+
+      .hero-avatar {
+        width: 220px;
+        height: 220px;
+        font-size: 5rem;
+      }
+
+      .hero-content h1 {
+        font-size: 2.6rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
       }
     }
 
     @media (max-width: 768px) {
-      .hero-title {
-        font-size: 2.6rem;
-      }
-      
-      .hero-subtitle {
-        font-size: 1.3rem;
-      }
-      
-      .hero-buttons {
-        flex-direction: column;
-        align-items: center;
-        gap: 14px;
-      }
-      
-      .btn {
-        width: 240px;
-        justify-content: center;
-      }
-      
       .nav-links {
-        display: none;
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: rgba(10, 10, 15, 0.98);
-        backdrop-filter: blur(20px);
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        max-width: 300px;
+        height: 100vh;
+        background: var(--bg-card);
         flex-direction: column;
-        padding: 20px;
-        text-align: center;
-        border-top: 1px solid var(--border);
-        gap: 16px;
-      }
-      
-      .nav-links.active {
-        display: flex;
-      }
-      
-      .mobile-menu-btn {
-        display: block;
-      }
-      
-      .contact-minimal {
-        flex-direction: column;
-        align-items: center;
-        gap: 32px;
+        padding: 80px 32px 32px;
+        gap: 24px;
+        box-shadow: -8px 0 40px rgba(0,0,0,0.06);
+        transition: var(--transition);
+        border-left: 1px solid var(--border-color);
       }
 
-      .game-icons {
-        gap: 24px;
+      .nav-links.open {
+        right: 0;
+      }
+
+      .nav-toggle {
+        display: block;
+        z-index: 1001;
+      }
+
+      .hero {
+        padding: 120px 0 60px;
+        min-height: auto;
+      }
+
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+
+      .hero-avatar {
+        width: 180px;
+        height: 180px;
+        font-size: 4rem;
+      }
+
+      section {
+        padding: 56px 0;
+      }
+
+      .projects-grid,
+      .testimonials-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
     @media (max-width: 480px) {
-      .hero-title {
-        font-size: 2.4rem;
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
       }
-      
-      .hero-subtitle {
-        font-size: 1.2rem;
+
+      .hero-content h1 {
+        font-size: 1.7rem;
       }
-      
-      .section-title {
-        font-size: 2rem;
-      }
-      
-      .card {
-        padding: 28px;
-      }
-      
-      .profile-img {
-        width: 140px;
-        height: 140px;
-        font-size: 2.8rem;
-      }
-      
-      .contact-icon {
-        width: 70px;
-        height: 70px;
-        font-size: 1.8rem;
+
+      .btn {
+        padding: 10px 20px;
+        font-size: 0.8rem;
       }
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="container nav-container">
-      <a href="#" class="logo">Port<span>fluent</span></a>
-      <div class="nav-links" id="navLinks">
-        <a href="#tentang" class="active">Tentang</a>
-        <a href="#skill">Keahlian</a>
-        <a href="#project">Proyek</a>
-        <a href="#testimoni">Testimoni</a>
-        <a href="#funfact">Fun Fact</a>
-        <a href="#kontak">Kontak</a>
-      </div>
-      <button class="mobile-menu-btn" id="mobileMenuBtn">
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="logo">Porto<span>folio</span></a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
         <i class="fas fa-bars"></i>
       </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Beranda</a></li>
+        <li><a href="#skills">Keahlian</a></li>
+        <li><a href="#projects">Proyek</a></li>
+        <li><a href="#testimonials">Testimoni</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
     </div>
   </nav>
 
-  <section class="hero">
-    <div class="hero-content">
-      <div class="hero-badge animate">
-        <i class="fas fa-sparkles"></i> Digital Portfolio
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="container">
+      <div class="hero-content">
+        <p class="tagline">👋 Halo, saya</p>
+        <h1>Ananda Restu <br><span class="highlight">Kurnia Sandi</span></h1>
+        <p class="bio">
+          Seorang pengembang web yang berfokus pada pengalaman pengguna yang bersih,
+          fungsional, dan estetis. Saya suka membangun solusi digital yang bermakna.
+        </p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn btn-primary">
+            <i class="fas fa-rocket"></i> Lihat Proyek
+          </a>
+          <a href="#contact" class="btn btn-outline">
+            <i class="fas fa-envelope"></i> Hubungi
+          </a>
+        </div>
+        <div class="hero-social">
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        </div>
       </div>
-      
-      <h1 class="hero-title animate">
-        Ananda Restu<br>Kurnia Sandi
-      </h1>
-      
-      <div class="hero-subtitle animate">
-        <span class="typing-text" id="typing"></span>
-      </div>
-      
-      <div class="hero-buttons animate">
-        <a href="#kontak" class="btn btn-primary">
-          <i class="fas fa-paper-plane"></i> Hubungi Saya
-        </a>
-        <a href="#project" class="btn btn-outline">
-          <i class="fas fa-code"></i> Lihat Proyek
-        </a>
+      <div class="hero-image">
+        <div class="hero-avatar">
+          <i class="fas fa-user-circle"></i>
+          <span class="status-dot"></span>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="container">
-    <section id="tentang" class="animate">
-      <h2 class="section-title">Tentang Saya</h2>
-      <div class="card">
-        <div class="profile-img">
-          <i class="fas fa-user"></i>
-        </div>
-        <div>
-          <p>Saya <strong>Ananda Restu Kurnia Sandi</strong>, seorang pengembang web yang berfokus pada pembuatan solusi digital yang bersih, fungsional, dan mudah digunakan. Saya menikmati proses mengubah konsep menjadi kode yang bekerja dengan baik dan memberikan nilai bagi pengguna.</p>
-          <p style="margin-top: 16px;">Pendekatan saya dalam pengembangan web menekankan pada kode yang terstruktur, performa optimal, dan pengalaman pengguna yang intuitif. Saya percaya bahwa teknologi seharusnya menyederhanakan hidup, bukan mempersulit.</p>
-        </div>
+  <!-- ===== SKILLS ===== -->
+  <section id="skills">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Keahlian</h2>
+        <p class="section-subtitle">Teknologi dan alat yang saya kuasai</p>
       </div>
-    </section>
+      <div class="skills-grid">
+        <div class="skill-item"><i class="fab fa-html5"></i><span>HTML5</span></div>
+        <div class="skill-item"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+        <div class="skill-item"><i class="fab fa-js"></i><span>JavaScript</span></div>
+        <div class="skill-item"><i class="fab fa-react"></i><span>React</span></div>
+        <div class="skill-item"><i class="fab fa-vuejs"></i><span>Vue.js</span></div>
+        <div class="skill-item"><i class="fab fa-node"></i><span>Node.js</span></div>
+        <div class="skill-item"><i class="fas fa-database"></i><span>MySQL</span></div>
+        <div class="skill-item"><i class="fab fa-git-alt"></i><span>Git</span></div>
+        <div class="skill-item"><i class="fab fa-figma"></i><span>Figma</span></div>
+      </div>
+    </div>
+  </section>
 
-    <section id="skill" class="animate">
-      <h2 class="section-title">Keahlian Teknis</h2>
-      <div class="card">
-        <div class="skills-grid">
-          <div class="skill-item">
-            <div class="skill-icon">
-              <i class="fab fa-html5"></i>
-            </div>
-            <h3>Frontend</h3>
-            <p>HTML5, CSS3, JavaScript dengan fokus pada semantic markup dan aksesibilitas</p>
-          </div>
-          
-          <div class="skill-item">
-            <div class="skill-icon">
-              <i class="fas fa-server"></i>
-            </div>
-            <h3>Backend</h3>
-            <p>PHP dan MySQL untuk logika aplikasi dan manajemen database</p>
-          </div>
-          
-          <div class="skill-item">
-            <div class="skill-icon">
-              <i class="fas fa-mobile-alt"></i>
-            </div>
-            <h3>Responsif</h3>
-            <p>Desain yang optimal di semua ukuran layar dan perangkat</p>
-          </div>
-          
-          <div class="skill-item">
-            <div class="skill-icon">
-              <i class="fab fa-git-alt"></i>
-            </div>
-            <h3>Version Control</h3>
-            <p>Git untuk kolaborasi dan manajemen kode yang efektif</p>
+  <!-- ===== PROJECTS ===== -->
+  <section id="projects">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Proyek</h2>
+        <p class="section-subtitle">Beberapa karya yang telah saya kerjakan</p>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-calculator"></i></div>
+          <h3>Kalkulator Web</h3>
+          <p>Kalkulator dengan antarmuka bersih dan fungsi matematika dasar hingga lanjutan.</p>
+          <div class="project-tags">
+            <span>HTML</span><span>CSS</span><span>JS</span>
           </div>
         </div>
-      </div>
-    </section>
-
-    <section id="project" class="animate">
-      <h2 class="section-title">Proyek</h2>
-      <div class="card">
-        <div class="projects-grid">
-          <div class="project-card">
-            <div class="project-icon">
-              <i class="fas fa-calculator"></i>
-            </div>
-            <h3>Kalkulator</h3>
-            <p>Kalkulator dengan antarmuka bersih dan fungsi matematika dasar hingga lanjutan.</p>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-cloud-sun"></i></div>
+          <h3>Aplikasi Cuaca</h3>
+          <p>Informasi cuaca real-time dengan tampilan yang intuitif dan responsif.</p>
+          <div class="project-tags">
+            <span>React</span><span>API</span><span>CSS</span>
           </div>
-          
-          <div class="project-card">
-            <div class="project-icon">
-              <i class="fas fa-users"></i>
-            </div>
-            <h3>SoftwoNexa</h3>
-            <p>Sistem informasi kelas dengan dashboard untuk manajemen data dan aktivitas.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-tasks"></i></div>
+          <h3>To-Do List</h3>
+          <p>Aplikasi manajemen tugas dengan fitur kategori, prioritas, dan deadline.</p>
+          <div class="project-tags">
+            <span>Vue.js</span><span>LocalStorage</span>
           </div>
-          
-          <div class="project-card">
-            <div class="project-icon">
-              <i class="fas fa-gamepad"></i>
-            </div>
-            <h3>Sigma Racing</h3>
-            <p>Game balap sederhana dengan kontrol yang responsif dan mekanik permainan yang menarik.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-blog"></i></div>
+          <h3>Blog Personal</h3>
+          <p>Platform blogging sederhana dengan sistem komentar dan kategori.</p>
+          <div class="project-tags">
+            <span>Node.js</span><span>EJS</span><span>MongoDB</span>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="testimoni" class="animate">
-      <h2 class="section-title">Testimoni</h2>
-      <div class="card">
-        <div class="testimonials-grid">
-          <div class="testimonial-card">
-            <div class="testimonial-text">
-              "Restu menunjukkan kemampuan analisis yang baik dalam menyelesaikan masalah teknis. Konsisten dalam mencari solusi yang optimal."
-            </div>
-            <div class="testimonial-author">– Guru RPL</div>
+  <!-- ===== TESTIMONIALS ===== -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Testimoni</h2>
+        <p class="section-subtitle">Apa kata klien dan rekan kerja</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "Website yang dikembangkan mudah digunakan dan tampilannya rapi. Komunikasi selama pengerjaan proyek juga baik."
           </div>
-          
-          <div class="testimonial-card">
-            <div class="testimonial-text">
-              "Website yang dikembangkan mudah digunakan dan tampilannya rapi. Komunikasi selama pengerjaan proyek juga baik."
-            </div>
-            <div class="testimonial-author">– Team  Veltrcunt</div>
+          <div class="testimonial-author">– Team Veltrcunt <small>· Startup Tech</small></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "Perhatian terhadap detail dan komitmen untuk menyelesaikan pekerjaan dengan baik sangat terlihat."
+          </div>
+          <div class="testimonial-author">– Klien Projek <small>· Freelance</small></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testimonial-text">
+            "Kreatif, cepat, dan selalu memberikan solusi terbaik untuk setiap tantangan teknis."
+          </div>
+          <div class="testimonial-author">– Rekan Kerja <small>· Agency Partner</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Kontak</h2>
+        <p class="section-subtitle">Terhubung dengan saya melalui platform di bawah ini</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-item">
+          <a href="mailto:ananda@example.com" class="contact-icon" style="color: var(--accent);">
+            <i class="fas fa-envelope"></i>
+          </a>
+          <div class="contact-text">
+            <strong>Email</strong>
+            <span>ananda@example.com</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <a href="https://wa.me/6285604047346?text=Halo%20saya%20ingin%20melaporkan%20bug/memberi%20saran%20untuk%20Portfluent" target="_blank" class="contact-icon" style="color: #5a8a7a;">
+            <i class="fab fa-whatsapp"></i>
+          </a>
+          <div class="contact-text">
+            <strong>WhatsApp</strong>
+            <span>+62 856-0404-7346</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <a href="#" target="_blank" class="contact-icon" style="color: #6a6a8a;">
+            <i class="fab fa-github"></i>
+          </a>
+          <div class="contact-text">
+            <strong>GitHub</strong>
+            <span>@anandakurnia</span>
+          </div>
+        </div>
+        <div class="contact-item">
+          <a href="#" target="_blank" class="contact-icon" style="color: #6a7a8a;">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+          <div class="contact-text">
+            <strong>LinkedIn</strong>
+            <span>ananda-restu</span>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="funfact" class="animate">
-      <h2 class="section-title">Di Luar Coding</h2>
-      <div class="card">
-        <div class="funfact-content">
-          <p>Saat tidak sedang mengembangkan website, saya menikmati bermain game seperti <strong>Free Fire</strong> dan <strong>Roblox</strong>. Aktivitas ini membantu saya memahami pola pikir pengguna dan mekanika interaksi yang kemudian saya terapkan dalam pengembangan antarmuka.</p>
-          
-          <div class="game-icons">
-            <div class="game-icon">
-              <i class="fas fa-fire"></i>
-            </div>
-            <div class="game-icon">
-              <i class="fas fa-gamepad"></i>
-            </div>
-          </div>
-          
-          <p>Bagi saya, coding adalah proses memecahkan puzzle. Setiap bug adalah tantangan menarik yang membutuhkan pendekatan kreatif dan analitis untuk diselesaikan.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="kontak" class="animate">
-      <h2 class="section-title">Kontak</h2>
-      <div class="card">
-        <p>Silakan hubungi saya untuk diskusi tentang proyek, kolaborasi, atau sekadar bertukar ide seputar teknologi.</p>
-        
-        <div class="contact-minimal">
-          <div class="contact-item">
-            <a href="https://www.instagram.com/_rezxx1/" target="_blank" class="contact-icon instagram">
-              <i class="fab fa-instagram"></i>
-            </a>
-            <div class="contact-text">
-              <strong>Instagram</strong>
-              <span>@_rezxx1</span>
-            </div>
-          </div>
-          
-          <div class="contact-item">
-            <a href="https://wa.me/6285604047346?text=Halo%20saya%20ingin%20melaporkan%20bug/memberi%20saran%20untuk%20Portfluent" target="_blank" class="contact-icon whatsapp">
-              <i class="fab fa-whatsapp"></i>
-            </a>
-            <div class="contact-text">
-              <strong>WhatsApp</strong>
-              <span>+62 856-0404-7346</span>
-            </div>
-          </div>
-        </div>
-        
-        <p style="margin-top: 24px; font-size: 0.9rem; color: var(--text-secondary);">
-          <i class="fas fa-reply"></i> Biasanya merespons dalam beberapa jam
-        </p>
-      </div>
-    </section>
-  </div>
-
+  <!-- ===== FOOTER ===== -->
   <footer>
     <div class="container">
-      <p>© 2025 Portfluent</p>
-      <p style="margin-top: 8px; font-size: 0.85rem; color: var(--text-muted);">
-        Dibuat dengan perhatian pada setiap detail
-      </p>
+      <div class="footer-social">
+        <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+      </div>
+      <p>&copy; 2026 Portfluent — Ananda Restu Kurnia Sandi. Dibangun dengan <i class="fas fa-heart" style="color: var(--accent-light);"></i></p>
     </div>
   </footer>
 
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-to-top" id="backToTop" aria-label="Kembali ke atas">
+    <i class="fas fa-chevron-up"></i>
+  </button>
+
+  <!-- ===== SCRIPT ===== -->
   <script>
-    // Typing Effect
-    const texts = ["Web Developer", "Creative Coder", "Problem Solver"];
-    let count = 0;
-    let index = 0;
-    let currentText = "";
-    let letter = "";
-    let isDeleting = false;
-    let typingSpeed = 120;
-
-    function type() {
-      if (count === texts.length) count = 0;
-      currentText = texts[count];
-      
-      if (isDeleting) {
-        letter = currentText.slice(0, --index);
-        typingSpeed = 50;
-      } else {
-        letter = currentText.slice(0, ++index);
-        typingSpeed = 120;
-      }
-
-      document.getElementById("typing").textContent = letter;
-
-      if (!isDeleting && letter.length === currentText.length) {
-        typingSpeed = 1500;
-        isDeleting = true;
-      } else if (isDeleting && letter.length === 0) {
-        isDeleting = false;
-        count++;
-        typingSpeed = 500;
-      }
-
-      setTimeout(type, typingSpeed);
-    }
-
-    // Mobile menu toggle
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    // === Navbar Toggle ===
+    const navToggle = document.getElementById('navToggle');
     const navLinks = document.getElementById('navLinks');
 
-    mobileMenuBtn.addEventListener('click', () => {
-      navLinks.classList.toggle('active');
-      mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
-        ? '<i class="fas fa-times"></i>' 
-        : '<i class="fas fa-bars"></i>';
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      const icon = navToggle.querySelector('i');
+      icon.classList.toggle('fa-bars');
+      icon.classList.toggle('fa-xmark');
     });
 
-    // Close mobile menu when clicking on a link
+    // Tutup nav saat link diklik
     document.querySelectorAll('.nav-links a').forEach(link => {
       link.addEventListener('click', () => {
-        navLinks.classList.remove('active');
-        mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+        navLinks.classList.remove('open');
+        const icon = navToggle.querySelector('i');
+        icon.classList.add('fa-bars');
+        icon.classList.remove('fa-xmark');
       });
     });
 
-    // Active navigation link on scroll
+    // === Back to Top ===
+    const backToTop = document.getElementById('backToTop');
+
     window.addEventListener('scroll', () => {
-      const sections = document.querySelectorAll('section');
-      const navLinks = document.querySelectorAll('.nav-links a');
-      
-      let current = '';
-      
-      sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
-        
-        if (scrollY >= (sectionTop - 80)) {
-          current = section.getAttribute('id');
-        }
-      });
-      
-      navLinks.forEach(link => {
-        link.classList.remove('active');
-        if (link.getAttribute('href').substring(1) === current) {
-          link.classList.add('active');
-        }
-      });
+      if (window.scrollY > 400) {
+        backToTop.classList.add('visible');
+      } else {
+        backToTop.classList.remove('visible');
+      }
     });
 
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        e.preventDefault();
-        
-        const targetId = this.getAttribute('href');
-        if (targetId === '#') return;
-        
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-          window.scrollTo({
-            top: targetElement.offsetTop - 70,
-            behavior: 'smooth'
-          });
-        }
-      });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // Initialize when page loads
-    document.addEventListener('DOMContentLoaded', () => {
-      // Start typing effect
-      setTimeout(type, 1000);
-      
-      // Add scroll animation to elements
-      const observerOptions = {
-        threshold: 0.05,
-        rootMargin: '0px 0px -40px 0px'
-      };
-
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate');
-          }
-        });
-      }, observerOptions);
-
-      document.querySelectorAll('section').forEach(section => {
-        observer.observe(section);
-      });
+    // === Navbar shadow on scroll ===
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 20) {
+        navbar.style.boxShadow = '0 4px 24px rgba(44, 42, 40, 0.06)';
+      } else {
+        navbar.style.boxShadow = 'none';
+      }
     });
   </script>
-
 </body>
 </html>
