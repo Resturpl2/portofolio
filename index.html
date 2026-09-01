@@ -298,6 +298,14 @@
       box-shadow: var(--shadow);
       border: 4px solid rgba(255, 255, 255, 0.6);
       position: relative;
+      overflow: hidden;
+    }
+
+    .hero-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
     }
 
     .hero-avatar .status-dot {
@@ -388,7 +396,7 @@
     /* ===== PROJECTS ===== */
     .projects-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 28px;
     }
 
@@ -400,6 +408,8 @@
       border: 1px solid var(--border-color);
       transition: var(--transition);
       text-align: center;
+      display: flex;
+      flex-direction: column;
     }
 
     .project-card:hover {
@@ -431,6 +441,7 @@
       font-size: 0.9rem;
       color: var(--text-muted);
       line-height: 1.6;
+      flex: 1;
     }
 
     .project-tags {
@@ -448,6 +459,38 @@
       background: var(--bg-secondary);
       color: var(--text-secondary);
       font-weight: 500;
+    }
+
+    .project-links {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .project-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      transition: var(--transition);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    .project-links a:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .project-links a i {
+      font-size: 0.8rem;
     }
 
     /* ===== TESTIMONIALS ===== */
@@ -511,6 +554,7 @@
       align-items: center;
       gap: 18px;
       transition: var(--transition);
+      cursor: pointer;
     }
 
     .contact-item:hover {
@@ -773,11 +817,10 @@
         </div>
       </div>
       <div class="hero-image">
-    <div class="hero-avatar">
-        <img src="https://drive.google.com/file/d/1edWpFVwAN1eTEzbO_29POZKfz8TQNTbg/view?usp=drivesdk" alt="Foto Profil">
-        <span class="status-dot"></span>
-    </div>
-      </div>
+        <div class="hero-avatar">
+          <img src="https://drive.google.com/uc?export=view&id=1edWpFVwAN1eTEzbO_29POZKfz8TQNTbg" alt="Foto Profil">
+          <span class="status-dot"></span>
+        </div>
       </div>
     </div>
   </section>
@@ -808,6 +851,7 @@
         <p class="section-subtitle">Beberapa karya yang telah saya kerjakan</p>
       </div>
       <div class="projects-grid">
+        <!-- Project 1 -->
         <div class="project-card">
           <div class="project-icon"><i class="fas fa-calculator"></i></div>
           <h3>Kalkulator</h3>
@@ -815,21 +859,49 @@
           <div class="project-tags">
             <span>HTML</span><span>CSS</span><span>JS</span>
           </div>
+          <div class="project-links">
+            <a href="https://anandarestu.github.io/kalkulator/" target="_blank">
+              <i class="fas fa-eye"></i> Demo
+            </a>
+            <a href="https://github.com/anandarestu/kalkulator" target="_blank">
+              <i class="fab fa-github"></i> Repo
+            </a>
+          </div>
         </div>
+
+        <!-- Project 2 -->
         <div class="project-card">
           <div class="project-icon"><i class="fas fa-cloud-sun"></i></div>
           <h3>Aplikasi Catatan Harian</h3>
-          <p>Mencatat harian bebasis web.</p>
+          <p>Aplikasi mencatat kegiatan harian berbasis web dengan penyimpanan lokal.</p>
           <div class="project-tags">
-            <span>React</span><span>API</span><span>CSS</span>
+            <span>React</span><span>LocalStorage</span><span>CSS</span>
+          </div>
+          <div class="project-links">
+            <a href="https://anandarestu.github.io/notes-app/" target="_blank">
+              <i class="fas fa-eye"></i> Demo
+            </a>
+            <a href="https://github.com/anandarestu/notes-app" target="_blank">
+              <i class="fab fa-github"></i> Repo
+            </a>
           </div>
         </div>
+
+        <!-- Project 3 -->
         <div class="project-card">
           <div class="project-icon"><i class="fas fa-tasks"></i></div>
           <h3>To-Do List</h3>
           <p>Aplikasi manajemen tugas dengan fitur kategori, prioritas, dan deadline.</p>
           <div class="project-tags">
             <span>Vue.js</span><span>LocalStorage</span>
+          </div>
+          <div class="project-links">
+            <a href="https://anandarestu.github.io/todo-app/" target="_blank">
+              <i class="fas fa-eye"></i> Demo
+            </a>
+            <a href="https://github.com/anandarestu/todo-app" target="_blank">
+              <i class="fab fa-github"></i> Repo
+            </a>
           </div>
         </div>
       </div>
@@ -874,33 +946,38 @@
         <p class="section-subtitle">Terhubung dengan saya melalui platform di bawah ini</p>
       </div>
       <div class="contact-grid">
-        <div class="contact-item">
-          <a href="mailto:anandarestuk@gmail.com" class="contact-icon" style="color: var(--accent);">
-            <i class="fas fa-envelope"></i>
-          </a>
-          <div class="contact-text">
-            <strong>Email</strong>
-            <span>anandarestuk@gmail.com</span>
-          </div>
-        </div>
-        <div class="contact-item">
-          <a href="https://wa.me/6285604047346?text=Halo%20saya%20ingin%20melaporkan%20bug/memberi%20saran%20untuk%20portofolio%20anda target="_blank" class="contact-icon" style="color: #5a8a7a;">
+        <!-- WhatsApp -->
+        <a href="https://wa.me/6285604047346?text=Halo%20saya%20ingin%20melaporkan%20bug/memberi%20saran%20untuk%20portofolio%20anda" target="_blank" class="contact-item">
+          <div class="contact-icon" style="color: #25D366;">
             <i class="fab fa-whatsapp"></i>
-          </a>
+          </div>
           <div class="contact-text">
             <strong>WhatsApp</strong>
             <span>+62 856-0404-7346</span>
           </div>
-        </div>
-        <div class="contact-item">
-          <a href="https://www.instagram.com/_rstunoob/" target="_blank" class="contact-icon" style="color: #6a6a8a;">
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/_rstunoob/" target="_blank" class="contact-item">
+          <div class="contact-icon" style="color: #E4405F;">
             <i class="fab fa-instagram"></i>
-          </a>
+          </div>
           <div class="contact-text">
             <strong>Instagram</strong>
             <span>@_rstunoob</span>
           </div>
-        </div>
+        </a>
+
+        <!-- Gmail -->
+        <a href="mailto:anandarestuk@gmail.com" class="contact-item">
+          <div class="contact-icon" style="color: #EA4335;">
+            <i class="fas fa-envelope"></i>
+          </div>
+          <div class="contact-text">
+            <strong>Gmail</strong>
+            <span>anandarestuk@gmail.com</span>
+          </div>
+        </a>
       </div>
     </div>
   </section>
@@ -910,7 +987,7 @@
     <div class="container">
       <div class="footer-social">
         <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
-        <a href="anandarestuk@gmail.com" aria-label="Gmail"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:anandarestuk@gmail.com" aria-label="Gmail"><i class="fas fa-envelope"></i></a>
         <a href="https://wa.me/6285604047346?text=Halo%20saya%20ingin%20melaporkan%20bug/memberi%20saran%20untuk%20portofolio%20anda" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
         <a href="https://www.instagram.com/_rstunoob/" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
       </div>
